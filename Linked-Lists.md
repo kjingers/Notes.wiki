@@ -15,6 +15,8 @@ Easy, but got on first try :). Traverse through the list and add to the last ele
 
 Must search through the linked list one element at a time. So O(n) time. Recursive is trivial.
 
+Both have O(n) time complexity. Iterative has O(1) space complexity. Recursive has O(n) space complexity.
+
 Recursive:
 ```
 def search(node, value):
