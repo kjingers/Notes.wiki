@@ -33,7 +33,9 @@ def search(node, value):
     return search(node.next_element, value)
 ```
 
-## Reverse a Linked List
+## Challenge #5 - Reverse a Linked List
 
-Pretty Straightforward. Just traverse through  the list and keep track of prev, curr, and next. Make sure to set `lst.head_node` at theend
+Pretty Straightforward. Just traverse through  the list and keep track of prev, curr, and next. Make sure to set `lst.head_node` at the end
+
+
 
