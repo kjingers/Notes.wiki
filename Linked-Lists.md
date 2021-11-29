@@ -45,5 +45,7 @@ Most efficient is using fast and slow pointers. The fast moves two steps, slow m
 
 If one list is longer, calculate the difference. Then move forward "difference" positions forward in the longer list. Then, compare each element one by one in each list to see if equal
 
+## Happy Number
 
+Don't have to use linked Lists. But use the cycle checking by having a fast and slow pointer. All unhappy numbers eventually get stuck in the same cycle.
 
