@@ -26,6 +26,14 @@ Functions:
 
 All above functions are constant time - O(1)
 
+## Implement Queue using Stacks
+
+Use two stacks - main and temp stack. Only need to use temp stack in either enqueue or dequeue function. If in enqueue, before adding to main stack, put everything in temp stack, then add the new element. Then move everything from temp stack back to main stack.
+
+The main thing for queue, you want the oldest elements to be the most accessible. So, in this case, we want the oldest elements at the top of the stack (most accessible using stacks). 
+
+Time complexity for enqueue would be O(n), but dequeue would be O(1)
+
 
 
 
