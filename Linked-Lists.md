@@ -37,5 +37,9 @@ def search(node, value):
 
 Pretty Straightforward. Just traverse through  the list and keep track of prev, curr, and next. Make sure to set `lst.head_node` at the end
 
+## Challenge #7 - Find middle node
+
+Most efficient is using fast and slow pointers. The fast moves two steps, slow moves one. When fast reaches end, the slow pointer will be at the middle.
+
 
 
