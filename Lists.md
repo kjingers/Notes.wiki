@@ -6,5 +6,17 @@ Only works for non-negative numbers!
 
 ### Challenge 11 - Maximum Sum Sublist
 
+***Kadane's Algorithm***
 
+```
+current_max = A[0]
+global_max = A[0]
+for i = 1 -> size of A
+    if current_max is less than 0
+        then current_max = A[i]
+    otherwise 
+        current_max = current_max + A[i]
+    if global_max is less than current_max 
+        then global_max = current_max
+```
 
