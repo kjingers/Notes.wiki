@@ -1,0 +1,33 @@
+# Linked Lists
+
+```
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next_element = None
+```
+
+## Challenge #1 - Insertion at Tail
+
+Easy, but got on first try :). Traverse through the list and add to the last element. This works in O(n) time. 
+
+## Challenge #2 - Search in a Singly Linked List
+
+Must search through the linked list one element at a time. So O(n) time. Recursive is trivial.
+
+Recursive:
+```
+def search(node, value):
+
+    # Base case
+    if(not node):
+        return False  # value not found
+
+    # check if the node's data matches our value
+    if(node.data is value):
+        return True  # value found
+
+    # Recursive call to next node in the list
+    return search(node.next_element, value)
+```
+
