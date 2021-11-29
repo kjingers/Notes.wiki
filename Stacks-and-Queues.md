@@ -15,11 +15,17 @@ All these functions are constant time - O(1)
 
 Lists can be used to implement. However, dequeuing is O(n) time complexity, because the addresses of all other elements must be shifted.
 
-Helper Functions:
+Functions:
 
 * `is_empty()`
 * `front()`
 * `rear()`
 * `size()`
+* `enqueue(element)`
+* `dequeue()`
+
+All above functions are constant time - O(1)
+
+
 
 
