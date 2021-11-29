@@ -41,5 +41,9 @@ Pretty Straightforward. Just traverse through  the list and keep track of prev, 
 
 Most efficient is using fast and slow pointers. The fast moves two steps, slow moves one. When fast reaches end, the slow pointer will be at the middle.
 
+## Intersection
+
+If one list is longer, calculate the difference. Then move forward "difference" positions forward in the longer list. Then, compare each element one by one in each list to see if equal
+
 
 
