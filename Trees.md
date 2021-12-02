@@ -62,6 +62,35 @@ def inorder_successor_bst(root, d):
 
   return successor
 ```
+## Level Order Traversal of Binary Tree
+
+```
+def level_order_traversal(root):
+  result = ""
+  if root is None:
+    return
+
+  queue = deque()
+  queue.append(root)
+
+  while queue:
+    currentSize = len(queue)
+    for _ in range(currentSize):
+      temp = queue.popleft()
+      print(str(temp.data), end= " ")
+      result += str(temp.data) + " "
+
+      if temp.left:
+        queue.append(temp.left)
+
+      if temp.right:
+        queue.append(temp.right)
+
+    print()
+
+  return result
+```
+
 ## Is Binary Tree Valid
 
 For this one, we perform in order traversal recursively. Once we get to the first (left most) node, we start keeping track of the previous node. If the current node is <= the previous node, then invalid and return False.
