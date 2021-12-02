@@ -1,3 +1,35 @@
+## Iterative In-Order Traversal
+
+```
+from collections import deque
+
+def inorder_iterative(root):
+  result = ""
+  stk = deque()
+  if root is None:
+    return None
+  
+  # While root is valid or stack is populated
+  while (len(stk) > 0 or root is not None):
+
+    # If we are at valid root, go to leftmost child
+    if root is not None:
+      stk.append(root)
+      root = root.left
+      continue
+
+    # We are at "None" Node
+    # Add top of stack to result
+    # Go to top of stack's right child
+    # Cotinue to that root's left most child
+    result += str(stk[-1].data) + " "
+    root = stk[-1].right
+    stk.pop()
+
+  
+  return result
+```
+
 ## Is Binary Tree Valid
 
 For this one, we perform in order traversal recursively. Once we get to the first (left most) node, we start keeping track of the previous node. If the current node is <= the previous node, then invalid and return False.
