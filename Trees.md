@@ -1,4 +1,4 @@
-## Iterative In-Order Traversal
+## Iterative In-Order Traversal of Binary Tree
 
 ```
 from collections import deque
