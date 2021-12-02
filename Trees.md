@@ -33,7 +33,7 @@ def inorder_iterative(root):
 ## In-order Successor of Binary Search Tree
 
 Run in O(log(n)) Time. When we find the node, if it has a right child, then the left most child of the right child is the successor. If not, then the minimum parent node is the successor (which we track as we go down from the root.
-
+```
 def find_min(root):
   if root is None:
     return None
@@ -61,7 +61,7 @@ def inorder_successor_bst(root, d):
       break
 
   return successor
-
+```
 ## Is Binary Tree Valid
 
 For this one, we perform in order traversal recursively. Once we get to the first (left most) node, we start keeping track of the previous node. If the current node is <= the previous node, then invalid and return False.
