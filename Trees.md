@@ -122,3 +122,8 @@ def is_bst_rec(root):
 
   return True
 ```
+
+## Convert Binary Tree to Doubly Linked List (In-Place)
+This solution confuses me a lot.
+
+For this one, the node's left is the previous node and the node's right is the successor of the traversal.
