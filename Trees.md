@@ -128,6 +128,8 @@ This solution confuses me a lot.
 
 For this one, the node's left is the previous node and the node's right is the successor of the traversal. In `concatenate_lists()`, the node pointed to by each list's `head.left` is its tail. So, when we concatenate the lists, there are four connections we must update. head1.left, head2.left, tail1.right, tail2.right. If a single node, the right and left point to itself.
 
+Note: if an in-place solution is not required, we can construct a separate doubly linked list through an in-order traversal. The memory complexity will become O(n)O(n) and the time complexity will remain O(n)O(n).
+
 ```
 # merge(fuse) two sorted linked lists
 def concatenate_lists(head1, head2):
