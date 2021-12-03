@@ -126,4 +126,70 @@ def is_bst_rec(root):
 ## Convert Binary Tree to Doubly Linked List (In-Place)
 This solution confuses me a lot.
 
-For this one, the node's left is the previous node and the node's right is the successor of the traversal.
+For this one, the node's left is the previous node and the node's right is the successor of the traversal. In `concatenate_lists()`, the node pointed to by each list's `head.left` is its tail. So, when we concatenate the lists, there are four connections we must update. head1.left, head2.left, tail1.right, tail2.right. If a single node, the right and left point to itself.
+
+```
+# merge(fuse) two sorted linked lists
+def concatenate_lists(head1, head2):
+  if head1 is None:
+    return head2
+  if head2 is None:
+    return head1
+
+
+  # Each linked list is a circle
+  # Need to change 4 links to concatenate
+
+  # use left for previous.
+  # use right for next.
+  tail1 = head1.left # right most element
+  tail2 = head2.left # 
+
+
+  tail1.right = head2
+  head2.left = tail1
+
+  head1.left = tail2 # 
+  tail2.right = head1 # 
+  return head1
+
+def convert_to_linked_list_rec(root):
+  if root is None:
+    return None
+
+  list1 = convert_to_linked_list_rec(root.left)
+  list2 = convert_to_linked_list_rec(root.right)
+
+  root.left = root.right = root
+  result = concatenate_lists(list1, root)
+  result = concatenate_lists(result, list2)
+
+  return result
+
+def convert_to_linked_list(root):
+  head = convert_to_linked_list_rec(root)
+  if head.left is not None:
+    head.left.right = None
+    head.left = None
+  return head
+  
+def get_list(head):
+  r = []
+  if head is None:
+    return r
+
+  temp = head
+  while True:
+    r.append(temp.data)
+    temp = temp.right
+    if temp is None:
+      break
+
+  return r
+
+data = [100,50,200,25,75,350, 30, 60]
+root = create_BST(data)
+head = convert_to_linked_list(root)
+v = get_list(head)
+print_list(v)
+```
