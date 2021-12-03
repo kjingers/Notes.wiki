@@ -73,3 +73,47 @@ def bfs_traversal(g, source):
             visited, result_new = bfs_traversal_helper(g, i, visited)
             result += result_new
 ```
+## Depth First Traversal (DFS)
+```
+Pretty much the same logic as BFS, except use a Stack instead of a Queue. This way, the next name processed is guaranteed to be a level lower.
+```
+def dfs_traversal_helper(g, source, visited):
+    result = ""
+    stack = deque()
+
+    stack.append(source)
+    visited[source] = True
+
+    while stack:
+        curr = stack.pop()
+        result += str(curr)
+        temp = g.array[curr].head_node
+
+        while temp:
+            if not visited[temp.data]:
+                stack.append(temp.data)
+                visited[temp.data] = True
+            temp = temp.next_element
+        
+
+    return visited, result
+
+def dfs_traversal(g, source):
+    result = ""
+    num = g.vertices
+
+    visited = num * [False]
+
+    visited, result = dfs_traversal_helper(g, source, visited)
+
+    # Now loop and run dfs on any potential disjoint vertices
+
+    for i in range(num):
+        if not visited[i]:
+            visited, result_new = dfs_traversal_helper(g, i, visited)
+            result += result_new
+
+    return result
+```
+
+```
