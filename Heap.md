@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 Heaps must be complete Binary Trees:
 
@@ -8,4 +8,20 @@ Heaps must be complete Binary Trees:
 4. If the singular child exists, it is the left child of its parent
 5. If the singular child exists, it is the right most leaf at depth d.
 
-Map Heap Property:
+Max Heap Property:
+
+All the parent node keys must be greater than or equal to their child node keys in max-heaps. So the root node will always contain the largest element in the Heap.
+
+Min Heap Property:
+
+In Min-Heaps, all the parent node keys are less than or equal to their child node keys. So the root node, in this case, will always contain the smallest element present in the Heap. If Node A has a child node B, then:
+
+## Where are Heaps Used?
+
+To return the Min or Max element, since it can do it in O(1) time.
+
+This way, algorithms that require retrieving the maximum/minimum value can be optimized. Heaps are also used to design Priority Queues. Some of the famous algorithms which are implemented using Heaps are Prim’s Algorithm, Dijkstra’s algorithm and the famous Heap Sort algorithm which is entirely based on the Heap data structure.
+
+## Heap Representation in List
+
+Heaps can be implemented using arrays or lists in python. The node values are stored such that all the parent nodes occur in the first half of the list (where `index <= floor((n-1)/2))` where n is the last index) and the leaves exist in the rest. So the last parent will be at the `floor((n-1)/2))` index. The left child of the node at the `kth` index will be at the `2k+1` index and the right child will be at `2k+2`. To put it simply, the index of each node is how much you’d count if you started from 0 at the root and went left to right level wise in a tree. 
