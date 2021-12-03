@@ -25,3 +25,12 @@ This way, algorithms that require retrieving the maximum/minimum value can be op
 ## Heap Representation in List
 
 Heaps can be implemented using arrays or lists in python. The node values are stored such that all the parent nodes occur in the first half of the list (where `index <= floor((n-1)/2))` where n is the last index) and the leaves exist in the rest. So the last parent will be at the `floor((n-1)/2))` index. The left child of the node at the `kth` index will be at the `2k+1` index and the right child will be at `2k+2`. To put it simply, the index of each node is how much you’d count if you started from 0 at the root and went left to right level wise in a tree. 
+
+* Left Child is at: `2k + 1`
+* Right Child is at: `2k + 2`
+
+# Max Heap Implementation
+
+* After inserting, must "percolate up" to restore Heap Property. This run in O(log(n)), since that is the maximum number of nodes that would have to be traversed / swapped.
+* getMax() runs in O(1) time
+* removeMax(): Runs in O(log(n)) Time. Swaps Parent with last child. Deletes last child poition. Then runs heapify.
