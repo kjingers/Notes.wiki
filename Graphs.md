@@ -74,7 +74,7 @@ def bfs_traversal(g, source):
             result += result_new
 ```
 ## Depth First Traversal (DFS)
-```
+
 Pretty much the same logic as BFS, except use a Stack instead of a Queue. This way, the next name processed is guaranteed to be a level lower.
 ```
 def dfs_traversal_helper(g, source, visited):
