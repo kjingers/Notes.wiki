@@ -19,7 +19,7 @@ class Graph:
             # Appending a new LinkedList on each array index
             self.array.append(LinkedList())
 ```
-
+```
 Operation	          Adjacency List	Adjacency Matrix
 Add Vertex	               O(1)	           O(V2)
 Remove Vertex	               O(V+E)	           O(V2)
@@ -28,3 +28,4 @@ Remove Edge	               O(E)	           O(1)
 Search	                       O(V)	           O(1)
 Breadth First Search(BFS)      O(V+E)	           O(V^2V2)
 Depth First Search(DFS)	       O(V+E)	           O(V2)
+```
