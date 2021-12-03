@@ -36,7 +36,7 @@ Depth First Search(DFS)	       O(V+E)	           O(V^2)
 
 All the acyclic graphs can be bi-partite, but in the case of cyclic graphs, they must contain an even number of vertices.
 
-## Breadth First Traversal (BFS) Implementation
+## Challenge #1 - Breadth First Traversal (BFS) Implementation
 
 ```
 def bfs_traversal_helper(g, source, visited):
@@ -73,7 +73,7 @@ def bfs_traversal(g, source):
             visited, result_new = bfs_traversal_helper(g, i, visited)
             result += result_new
 ```
-## Depth First Traversal (DFS)
+## Challenge #2 - Depth First Traversal (DFS)
 
 Pretty much the same logic as BFS, except use a Stack instead of a Queue. This way, the next name processed is guaranteed to be a level lower.
 ```
@@ -114,4 +114,45 @@ def dfs_traversal(g, source):
             result += result_new
 
     return result
+```
+
+## Challenge #3 - Detect Cycle in a Directed Graph
+
+It's hard for me to follow the recursion
+```
+def detect_cycle_rec(g, node, visited, rec_stack):
+
+  # If already seen in this stack, then loop
+  if rec_stack[node]:
+    return True
+
+  # If we visit a node we've already checked, then we know 
+  # there isn't a loop (we've checked it recursively)
+  if visited[node]:
+    return False
+
+  temp = g.array[node].head_node
+
+  visited[node] = True
+  rec_stack[node] = True
+
+  while temp:
+    adjacent = temp.data
+    if detect_cycle_rec(g, adjacent, visited, rec_stack):
+      return True
+    temp = temp.next_element
+  
+  rec_stack[node] = False
+  return False
+
+def detect_cycle(g): 
+  
+  visited = [False] * g.vertices
+  rec_stack = [False] * g.vertices
+
+  for i in range(g.vertices):
+    if detect_cycle_rec(g, i, visited, rec_stack):
+      return True
+
+  return False
 ```
