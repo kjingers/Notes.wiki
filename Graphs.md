@@ -118,7 +118,7 @@ def dfs_traversal(g, source):
 
 ## Challenge #3 - Detect Cycle in a Directed Graph
 
-It's hard for me to follow the recursion
+It's hard for me to follow the recursion. I think, instead of looping through all the nodes that one vertex is connected to, this recursive solution goes from the head node to one of it's adjacent nodes, then makes that adjacent node the head, and repeats. This way, it follows the connections of the graph.
 ```
 def detect_cycle_rec(g, node, visited, rec_stack):
 
