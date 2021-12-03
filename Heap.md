@@ -28,6 +28,7 @@ Heaps can be implemented using arrays or lists in python. The node values are st
 
 * Left Child is at: `2k + 1`
 * Right Child is at: `2k + 2`
+* Parent is at: `(k-1)//2)`
 
 # Max Heap Implementation
 
